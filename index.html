@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องคิดเลขมินิมอล</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            padding: 10px;
+        }
+
+        .calculator {
+            background-color: #1e222b;
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 340px; /* จำกัดขนาดไม่ให้ใหญ่เกินไปบนจอคอม */
+        }
+
+        .display {
+            width: 100%;
+            height: 80px;
+            background-color: #282c34;
+            border: none;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-size: 2.2rem;
+            text-align: right;
+            padding: 0 15px;
+            outline: none;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px; /* ลดระยะห่างลงเล็กน้อยเพื่อเพิ่มพื้นที่ */
+        }
+
+        button {
+            width: 100%;
+            padding: 15px 0; /* เปลี่ยนมาใช้ padding แนวตั้ง และปล่อยความกว้างตาม grid */
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            background-color: #3e4451;
+            color: #ffffff;
+            transition: all 0.2s ease;
+            aspect-ratio: 1; /* บังคับให้ปุ่มเป็นวงกลมตามความกว้างของ grid */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        button.operator-top {
+            background-color: #a5b1c2;
+            color: #000000;
+        }
+
+        button.operator {
+            background-color: #ff9f43;
+            color: #ffffff;
+        }
+
+        button.equal {
+            background-color: #10ac84;
+            color: #ffffff;
+        }
+
+        button.zero {
+            grid-column: span 2;
+            border-radius: 30px;
+            aspect-ratio: auto; /* ยกเลิกวงกลมสำหรับปุ่มเลข 0 เพื่อให้ขยายแนวนอนได้ */
+            height: 100%;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" class
